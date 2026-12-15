@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interaktivni vodič kroz decembarske događaje u BiH i regionu.">
+    <title>December Unlocked — 31 dan, bezbroj doživljaja</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <header class="nav"><a class="brand" href="#home"><span>✳</span> december<span class="gold">unlocked.</span></a>
+        <nav aria-label="Glavna navigacija"><a href="#lights">Lampice</a><a href="#calendar">Kalendar</a><a
+                href="#events">Događaji</a></nav><button class="outline" id="favNav" type="button">♡ Favoriti <span
+                id="favCount">0</span></button>
+    </header>
+    <main id="home">
+        <section class="hero wrap">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="live-dot"></span> ZIMSKI VODIČ · 2026</p>
+                <h1>Decembar<br>koji <em>svijetli.</em></h1>
+                <p class="intro">31 dan. Bezbroj doživljaja. Otkrij koncerte, zimske sajmove i male trenutke čarolije u
+                    našem kraju i regionu.</p>
+                <div class="actions"><a class="primary" href="#events">Istraži događaje ↗</a><a class="outline"
+                        href="#lights">Otkrij lampice ↓</a></div>
+                <div class="countdown">
+                    <p>DO NOVE GODINE 2027.</p>
+                    <div id="countdown" class="clock"></div>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="moon"></div>
+                <div class="stars">✦<span>✧</span><i>✦</i></div>
+                <div class="mountain m1"></div>
+                <div class="mountain m2"></div>
+                <div class="ground"></div>
+                <div class="village">
+                    <div class="house h1"><i></i><i></i></div>
+                    <div class="house h2"><i></i><i></i><i></i></div>
+                    <div class="house h3"><i></i><i></i></div>
+                    <div class="tree t1"></div>
+                    <div class="tree t2"></div>
+                </div>
+                <div class="art-label">WINTER / 2026 <span>BIH + REGION</span></div>
+            </div>
+        </section>
+        <section class="wrap section" id="lights">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">01 / ČAROLIJA SVAKOG DANA</p>
+                    <h2>31 dan, 31 lampica.</h2>
+                    <p>Svaki novi dan pali još jednu lampicu. Odaberi bilo koju da vidiš šta se dešava tog datuma.</p>
+                </div>
+                <div class="light-counter"><strong id="litCount">0 / 31</strong><span>upaljenih lampica</span></div>
+            </div>
+            <div class="lights-panel">
+                <div id="lightsGrid" class="lights-grid"></div>
+                <div class="progress-track">
+                    <div id="progress"></div>
+                </div>
+                <div class="legend"><span><i class="legend-lit"></i> Upaljena</span><span><i class="legend-off"></i>
+                        Budući dan</span><span><i class="legend-today"></i> Danas</span><span id="todayText"></span>
+                </div>
+            </div>
+        </section>
+        <section class="wrap section" id="calendar">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">02 / ISPLANIRAJ DECEMBAR</p>
+                    <h2>Tvoj zimski kalendar.</h2>
+                </div><button class="outline" id="todayBtn">Danas</button>
+            </div>
+            <div class="calendar-layout">
+                <div class="panel calendar">
+                    <div class="calendar-heading">
+                        <h3>Decembar 2026.</h3><span>01 — 31</span>
+                    </div>
+                    <div class="weekdays" aria-hidden="true">
+                        <span>Pon</span><span>Uto</span><span>Sri</span><span>Čet</span><span>Pet</span><span>Sub</span><span>Ned</span>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                    <p class="muted small">• označava datum s najmanje jednim događajem</p>
+                </div>
+                <div class="panel day-panel">
+                    <p class="eyebrow">ODABRANI DAN</p>
+                    <h3 id="selectedTitle"></h3>
+                    <div id="dayEvents"></div><button id="showDay" class="outline">Prikaži u listi događaja ↓</button>
+                </div>
+            </div>
+        </section>
+        <section class="wrap section" id="events">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">03 / ISTRAŽI REGION</p>
+                    <h2>Pronađi svoj sljedeći doživljaj.</h2>
+                    <p>Od lokalnih kulturnih večeri do prazničnih festivala.</p>
+                </div><span class="tag" id="resultCount"></span>
+            </div>
+            <div class="filters"><label class="search"><span>⌕</span><input id="search" type="search"
+                        placeholder="Pretraži događaje…" aria-label="Pretraži događaje"></label><select id="city"
+                    aria-label="Grad">
+                    <option value="">Svi gradovi</option>
+                </select><select id="category" aria-label="Kategorija">
+                    <option value="">Sve kategorije</option>
+                </select><select id="when" aria-label="Period">
+                    <option value="upcoming">Predstojeći</option>
+                    <option value="weekend">Ovaj vikend</option>
+                    <option value="all">Cijeli decembar</option>
+                    <option value="day">Odabrani datum</option>
+                    <option value="favorites">Moji favoriti</option>
+                </select><button class="outline" id="reset">Poništi</button></div>
+            <div class="event-grid" id="eventGrid"></div>
+        </section>
+        <section class="wrap closing"><span>✧</span>
+            <h2>Zima je ljepša kada je dijelimo.</h2>
+            <p>Pronađi događaj, pozovi društvo i stvori uspomene.</p><a href="#home" class="outline">Nazad na vrh ↑</a>
+        </section>
+    </main>
+    <footer class="wrap"><a class="brand" href="#home">december<span class="gold">unlocked.</span></a>
+        <p>Samostalni web projekt · Decembar 2026. · Najave nisu potpuni popis događaja. Provjeri detalje kod
+            organizatora.</p>
+    </footer>
+    <dialog id="details">
+        <div class="dialog-content" id="dialogContent"></div><button type="button" class="close" id="closeDialog"
+            aria-label="Zatvori">×</button>
+    </dialog>
+</body>
+
+</html>
